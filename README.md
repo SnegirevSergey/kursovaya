@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Соревновательный тест Струпа с динамической скоростью
 
-## Getting Started
+Клиент-серверное веб-приложение для соревновательного тренинга внимания и скорости реакции на основе теста Струпа.
 
-First, run the development server:
+## Описание
 
+Пользователь создаёт игровую комнату или подключается к существующей по коду. В комнате может быть несколько игроков — они видны в лобби. Затем запускается серия из 10 раундов: на экране показывается слово, обозначающее цвет, но напечатанное другим цветом. Нужно выбрать **цвет шрифта**, игнорируя значение слова.
+
+- правильный ответ — очки (зависит от скорости);
+- ошибка — штраф и рост счётчика ошибок;
+- при накоплении ошибок (3, 6, 9) игра ускоряется — механика динамической скорости;
+- после 10 раундов результат сохраняется в БД;
+- на основе результатов строится таблица лидеров.
+
+## Стек
+
+- Next.js (App Router)
+- React
+- TypeScript
+- SQLite + better-sqlite3
+- Drizzle ORM (схема)
+- CSS (inline-стили)
+
+## Структура
+src/
+├─ app/
+│ ├─ page.tsx # главная: создать/войти в комнату
+│ ├─ game/[roomId]/page.tsx # игровой экран
+│ ├─ leaderboard/page.tsx # таблица лидеров
+│ └─ api/
+│ ├─ rooms/route.ts # POST — создать комнату
+│ ├─ rooms/[roomId]/route.ts # GET — проверить комнату
+│ ├─ rooms/[roomId]/join/route.ts # POST — войти в комнату
+│ ├─ rooms/[roomId]/players/route.ts # GET — список игроков
+│ ├─ save/route.ts # POST — сохранить результат
+│ └─ leaderboard/route.ts # GET — таблица лидеров
+└─ db/
+├─ schema.ts
+└─ index.ts
+## Запуск
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
